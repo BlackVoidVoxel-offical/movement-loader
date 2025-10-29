@@ -3,6 +3,18 @@
 ------------------------------------- Movement -------------------------------------
 ---------------------------------------------------------------------------------------------------------------
 
+-- 1. Globális flag
+local InfiniteJumpEnabled = false
+
+-- 2. Egyszeri listener
+game:GetService("UserInputService").JumpRequest:Connect(function()
+    if InfiniteJumpEnabled then
+        local humanoid = game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if humanoid then
+            humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
+    end
+end)
 
 local MoveTab = Window:CreateTab("🚶‍♂️ Movement", nil) 
 
