@@ -1,0 +1,170 @@
+
+---------------------------------------------------------------------------------------------------------------
+------------------------------------- Movement -------------------------------------
+---------------------------------------------------------------------------------------------------------------
+
+
+local MoveTab = Window:CreateTab("🚶‍♂️ Movement", nil) 
+
+MoveTab:CreateLabel(" Movement ", nil, Color3.fromRGB(30,30,30), false)
+
+---------------------------------------------------------------------------------------------------------------
+
+-- Walk Speed Input
+local Input = MoveTab:CreateInput({   ------------------------------------- Speed Changer
+    Name = "Walk Speed",
+    CurrentValue = "16",
+    PlaceholderText = "1-300",
+    RemoveTextAfterFocusLost = false,
+    Flag = "walkspeedinput",
+    Callback = function(Text)
+        local player = game.Players.LocalPlayer
+        local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+        if not humanoid then return end
+
+        local value = tonumber(Text)
+        if not value then return end
+
+        if player.UserId ~= 3361952380 then
+            if value > 300 then
+                value = 300
+                Input:Set(TextBox, tostring(value))
+            elseif value < 1 then
+                value = 1
+                Input:Set(TextBox, tostring(value))
+            end
+        end
+
+        humanoid.WalkSpeed = value
+    end,
+})
+
+-- Reset Walk Speed Button
+local ResetSpeedButton = MoveTab:CreateButton({
+    Name = "Reset Speed",
+    Callback = function()
+        local player = game.Players.LocalPlayer
+        local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+        if not humanoid then return end
+
+        humanoid.WalkSpeed = 16  -- alapértelmezett
+        Input.CurrentValue = "16" -- frissítjük a Rayfield Input objektum értékét
+        Input:Set("16", "walkspeedinput")  -- visszaírjuk a TextBox-ba is
+    end,
+})
+
+MoveTab:CreateLabel(" ", nil, Color3.fromRGB(30,30,30), false)
+
+---------------------------------------------------------------------------------------------------------------
+
+local Players = game:GetService("Players")   ------------------------------------- Jump Power Changer
+local LocalPlayer = Players.LocalPlayer
+
+local JumpInput = MoveTab:CreateInput({
+    Name = "Jump Power",
+    CurrentValue = "50",
+    PlaceholderText = "1-200",
+    RemoveTextAfterFocusLost = false,
+    Flag = "jumppowerinput",
+    Callback = function(Text)
+        local humanoid = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if not humanoid then return end
+
+        local value = tonumber(Text)
+        if not value then return end
+
+        
+        if LocalPlayer.UserId ~= 3361952380 then
+            if value > 200 then
+                error("Maximum JumpPower is 200! Stop trying to break it!")
+            elseif value < 1 then
+                value = 1 -- opcionális minimum
+            end
+        end
+
+        humanoid.JumpPower = value
+    end,
+})
+
+-- Reset Jump Power Button
+local ResetJumpButton = MoveTab:CreateButton({
+    Name = "Reset JumpPower",
+    Callback = function()
+        local player = game.Players.LocalPlayer
+        local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+        if not humanoid then return end
+
+        humanoid.JumpPower = 50  -- alapértelmezett
+        JumpInput.CurrentValue = "50" -- frissítjük a Rayfield Input objektum értékét
+        JumpInput:Set("50", "jumppowerinput")  -- visszaírjuk a TextBox-ba is
+    end,
+})
+
+MoveTab:CreateLabel(" ", nil, Color3.fromRGB(30,30,30), false)
+
+---------------------------------------------------------------------------------------------------------------
+
+local Toggle = MoveTab:CreateToggle({   ------------------------------------- Infinite Jump
+   Name = "Infinite Jump",
+   CurrentValue = false,
+   Flag = "infjumptoggle", 
+   Callback = function(Value)
+       InfiniteJumpEnabled = Value
+   end,
+})
+
+MoveTab:CreateLabel(" ", nil, Color3.fromRGB(30,30,30), false)
+
+---------------------------------------------------------------------------------------------------------------
+
+local Button = MoveTab:CreateButton({   ------------------------------------- Fly Script Loader
+   Name = "Fly GUI",
+   Callback = function()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/BlackVoidVoxel-offical/Fly-Script/main/flyscript"))()
+   end,
+})
+
+MoveTab:CreateLabel(" ", nil, Color3.fromRGB(30,30,30), false)
+
+---------------------------------------------------------------------------------------------------------------
+
+local Button = MoveTab:CreateButton({
+   Name = "NoClip GUI",
+   Callback = function()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/BlackVoidVoxel-offical/NoClip/main/noclipscript"))()
+   end,
+})
+
+MoveTab:CreateLabel(" ", nil, Color3.fromRGB(30,30,30), false)
+
+---------------------------------------------------------------------------------------------------------------
+
+-- Input a gravitációhoz
+local GravityInput = MoveTab:CreateInput({   ------------------------------------- Gravity Changer
+    Name = "Gravity",
+    CurrentValue = tostring(workspace.Gravity),
+    PlaceholderText = "0-500",
+    RemoveTextAfterFocusLost = false,
+    Flag = "gravityinput",
+    Callback = function(Text)
+        local value = tonumber(Text)
+        if value then
+            workspace.Gravity = value
+        end
+    end,
+})
+
+-- Reset Gravity
+local ResetGravity = MoveTab:CreateButton({
+    Name = "Reset Gravity",
+    Callback = function()
+        workspace.Gravity = 196.2
+        GravityInput:Set("196.2")  -- frissíti a textboxot is
+    end,
+})
+
+MoveTab:CreateLabel(" ", nil, Color3.fromRGB(30,30,30), false)
+
+---------------------------------------------------------------------------------------------------------------
+
+MoveTab:CreateLabel(" Comming Soon... ", nil, Color3.fromRGB(30,30,30), false)
